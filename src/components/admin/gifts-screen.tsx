@@ -1,117 +1,90 @@
 'use client';
 
-import { useState } from 'react';
-import { IoGiftOutline } from 'react-icons/io5';
-
-import { fieldClasses } from '@/components/admin/field-classes';
-import { FilterChips } from '@/components/admin/filter-chips';
-import { GiftRow } from '@/components/admin/gift-row';
-import { GiftTable } from '@/components/admin/gift-table';
-import { GiveGift } from '@/components/admin/give-gift';
-import { RevokeDialog } from '@/components/admin/revoke-dialog';
-import { Button } from '@/components/button';
+import { GiftStatusCell } from '@/components/admin/gift-status-cell';
+import { GiveButton } from '@/components/admin/give-button';
+import { PeopleBrowser } from '@/components/admin/people-browser';
+import { Phones } from '@/components/admin/phones';
 import { adminCopy } from '@/i18n/admin-es';
-import { filterGifts, type GiftFilter } from '@/lib/admin/filter-gifts';
-import type { Gift } from '@/lib/admin/types';
+import { formatDate } from '@/lib/admin/format-date';
+import { giftDetail } from '@/lib/admin/gift-detail';
+import { giftLabel } from '@/lib/admin/gift-label';
+import { giftStatus } from '@/lib/admin/gift-status';
+import { keptGifts } from '@/lib/admin/kept-gifts';
+import { matchesGiftFilter } from '@/lib/admin/matches-gift-filter';
+import type { PersonWithGifts } from '@/lib/admin/types';
 
 const t = adminCopy.list;
 
-const filters: { value: GiftFilter; label: string }[] = [
-  { value: 'all', label: t.filterAll },
-  { value: 'live', label: t.filterLive },
-  { value: 'ending', label: t.filterEnding },
-  { value: 'over', label: t.filterOver },
-];
-
-export function GiftsScreen({ gifts, now }: { gifts: Gift[]; now: number }) {
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<GiftFilter>('all');
-  const [giving, setGiving] = useState(false);
-  const [revoking, setRevoking] = useState<Gift | null>(null);
-  const [done, setDone] = useState<string | null>(null);
-  const shown = filterGifts(gifts, filter, query, now);
-
-  const give = () => {
-    setDone(null);
-    setGiving(true);
-  };
-  const askRevoke = (gift: Gift) => {
-    setDone(null);
-    setRevoking(gift);
-  };
-  const giveIcon = <IoGiftOutline aria-hidden className="size-5" />;
-
+/** Everybody, by what they were given. A person with several gifts shows the
+ * one that matters most; the rest are in their details. */
+export function GiftsScreen({ people, now }: { people: PersonWithGifts[]; now: number }) {
+  const kept = (person: PersonWithGifts) => keptGifts(person.gifts, now);
   return (
-    <>
-      <div className="flex flex-1 flex-col gap-6 p-4 lg:p-8">
-        <div className="hidden items-center justify-between gap-4 lg:flex">
-          <div>
-            <h1 className="text-headline-large">{t.title}</h1>
-            <p className="text-body-large text-text-secondary">{t.subtitle}</p>
-          </div>
-          <Button icon={giveIcon} onClick={give}>
-            {adminCopy.give.title}
-          </Button>
-        </div>
-
-        {done && (
-          <p role="status" className="rounded-md bg-success-soft px-4 py-3 text-body-large text-success">
-            {done}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            aria-label={t.searchLabel}
-            placeholder={t.searchLabel}
-            className={`${fieldClasses} xl:flex-1`}
-          />
-          <FilterChips label={t.filterLabel} options={filters} value={filter} onChange={setFilter} />
-        </div>
-
-        <div className="overflow-hidden rounded-lg border border-card-border bg-surface shadow-card">
-          {shown.length > 0 ? (
-            <>
-              <div className="hidden lg:block">
-                <GiftTable gifts={shown} now={now} onRevoke={askRevoke} />
-              </div>
-              <ul className="divide-y divide-border lg:hidden">
-                {shown.map((gift) => (
-                  <GiftRow key={gift.id} gift={gift} now={now} onRevoke={() => askRevoke(gift)} />
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="p-6 text-body-large text-text-secondary">
-              {gifts.length === 0 ? t.empty : t.noMatches}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="sticky bottom-0 flex flex-col border-t border-border bg-surface p-4 lg:hidden">
-        <Button icon={giveIcon} onClick={give}>
-          {adminCopy.give.title}
-        </Button>
-      </div>
-
-      {giving && (
-        <GiveGift
-          onClose={() => setGiving(false)}
-          onDone={(message) => {
-            setDone(message);
-            setGiving(false);
-            // So the new gift is on screen, whatever was being filtered.
-            setQuery('');
-            setFilter('all');
-            window.scrollTo({ top: 0 });
-          }}
-        />
-      )}
-      {revoking && <RevokeDialog gift={revoking} onClose={() => setRevoking(null)} />}
-    </>
+    <PeopleBrowser
+      title={t.title}
+      subtitle={t.subtitle}
+      searchLabel={t.searchLabel}
+      people={people}
+      now={now}
+      filters={[
+        { value: 'all', label: adminCopy.people.filterAll },
+        { value: 'ungifted', label: t.filterUngifted },
+        { value: 'live', label: t.filterLive },
+        { value: 'ending', label: t.filterEnding },
+      ]}
+      matches={(person, filter) => matchesGiftFilter(person, filter, now)}
+      columns={(give) => [
+        { label: adminCopy.people.columnPhone, width: 11, render: (person) => <Phones platforms={person.platforms} /> },
+        {
+          label: t.columnGift,
+          width: 18,
+          render: (person) => {
+            const [gift, ...rest] = kept(person);
+            if (!gift) return <span className="text-text-secondary">{t.none}</span>;
+            return (
+              <>
+                <span className="block text-title-small text-text">{giftLabel(gift.kind, gift.quantity)}</span>
+                {rest.length > 0 && <span className="text-text-secondary">{t.more(rest.length)}</span>}
+              </>
+            );
+          },
+        },
+        {
+          label: t.columnStatus,
+          width: 20,
+          render: (person) => {
+            const [gift] = kept(person);
+            return gift ? <GiftStatusCell gift={gift} now={now} /> : null;
+          },
+        },
+        {
+          label: t.columnGranted,
+          width: 12,
+          render: (person) => {
+            const [gift] = kept(person);
+            return gift ? formatDate(gift.grantedAt) : null;
+          },
+        },
+        {
+          label: t.columnAction,
+          width: 12,
+          render: (person) => <GiveButton person={person} onClick={() => give(person)} />,
+        },
+      ]}
+      rowDetail={(person) => {
+        const [gift, ...rest] = kept(person);
+        if (!gift) return t.none;
+        const detail = giftDetail(gift, giftStatus(gift, now));
+        return [
+          rest.length > 0
+            ? `${giftLabel(gift.kind, gift.quantity)} ${t.more(rest.length)}`
+            : giftLabel(gift.kind, gift.quantity),
+          detail,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+      }}
+      rowAction={(person, give) => <GiveButton person={person} onClick={give} />}
+    />
   );
 }

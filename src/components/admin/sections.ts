@@ -13,8 +13,8 @@ export type Section = {
 /** The panel's menu. A new section is a page under `src/app/admin` and an
  * `href` here. */
 export const sections: Section[] = [
-  { label: adminCopy.nav.gifts, Icon: IoGiftOutline, href: '/' },
   { label: adminCopy.nav.people, Icon: IoPeopleOutline, href: '/people' },
+  { label: adminCopy.nav.gifts, Icon: IoGiftOutline, href: '/' },
   { label: adminCopy.nav.notices, Icon: IoNotificationsOutline },
   { label: adminCopy.nav.support, Icon: IoHelpCircleOutline },
 ];

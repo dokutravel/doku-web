@@ -34,12 +34,15 @@ export type Platform = 'ios' | 'android';
 /** A person as listed: what helps decide whether to give them something. */
 export type PersonSummary = Person & {
   createdAt: string;
+  /** Null for an account that never signed in. */
+  lastSeenAt: string | null;
   trips: number;
-  /** Gifts received and not taken back. */
-  gifts: number;
   /** Where they are signed in. Empty when it is not known. */
   platforms: Platform[];
 };
+
+/** A person with everything they were ever given, newest first. */
+export type PersonWithGifts = PersonSummary & { gifts: Gift[] };
 
 export type GrantInput = {
   email: string;

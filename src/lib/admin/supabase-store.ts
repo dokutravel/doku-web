@@ -29,9 +29,9 @@ type PersonRow = {
   premium_until: string | null;
   passes_unused: number;
   trips: number;
-  gifts: number;
   platforms: Platform[];
   created_at: string;
+  last_seen_at: string | null;
 };
 
 /** Every call runs as the signed-in person. The functions behind it check
@@ -81,9 +81,9 @@ export const supabaseStore: AdminStore = {
       premiumUntil: row.premium_until,
       passesUnused: row.passes_unused,
       trips: row.trips,
-      gifts: row.gifts,
       platforms: row.platforms,
       createdAt: row.created_at,
+      lastSeenAt: row.last_seen_at,
     }));
   },
 

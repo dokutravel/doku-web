@@ -8,7 +8,7 @@ export function GiveButton({ person, onClick }: { person: Person; onClick: () =>
       type="button"
       onClick={onClick}
       aria-label={`${t.give}: ${person.name ?? person.email}`}
-      className="min-h-6 text-button-medium text-link underline underline-offset-2"
+      className="min-h-11 shrink-0 rounded-sm border border-card-border bg-surface px-4 text-title-small text-text hover:bg-background-element"
     >
       {t.give}
     </button>

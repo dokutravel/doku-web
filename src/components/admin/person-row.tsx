@@ -1,26 +1,41 @@
-import { GiveButton } from '@/components/admin/give-button';
-import { PersonName } from '@/components/admin/person-name';
+import type { ReactNode } from 'react';
+
+import { Avatar } from '@/components/admin/avatar';
+import { PlatformIcons } from '@/components/admin/platform-icons';
 import { adminCopy } from '@/i18n/admin-es';
-import { formatDate } from '@/lib/admin/format-date';
-import { planLabel } from '@/lib/admin/plan-label';
-import type { PersonSummary } from '@/lib/admin/types';
+import type { PersonWithGifts } from '@/lib/admin/types';
 
 /** A person on a narrow screen, where the table does not fit. */
-export function PersonRow({ person, onGive }: { person: PersonSummary; onGive: () => void }) {
-  const t = adminCopy.people;
+export function PersonRow({
+  person,
+  detail,
+  action,
+  onOpen,
+}: {
+  person: PersonWithGifts;
+  detail: string;
+  action?: ReactNode;
+  onOpen: () => void;
+}) {
   return (
-    <li className="flex items-end justify-between gap-4 p-4">
-      <div className="min-w-0">
-        <PersonName person={person} />
+    <li className="flex items-center gap-3 px-4 py-3">
+      <Avatar name={person.name ?? person.email} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={adminCopy.details.open(person.name ?? person.email)}
+            className="min-h-6 max-w-full text-left text-title-small break-words"
+          >
+            {person.name ?? adminCopy.person.noName}
+          </button>
+          <PlatformIcons platforms={person.platforms} />
+        </div>
         <p className="text-body-medium break-words text-text-secondary">{person.email}</p>
-        <p className="mt-2 text-body-medium text-text-muted">
-          {planLabel(person)} · {adminCopy.person.passes(person.passesUnused)}
-        </p>
-        <p className="text-body-medium text-text-secondary">
-          {t.trips(person.trips)} · {t.gifts(person.gifts)} · {t.joinedOn(formatDate(person.createdAt))}
-        </p>
+        <p className="text-body-medium break-words text-text-muted">{detail}</p>
       </div>
-      <GiveButton person={person} onClick={onGive} />
+      {action}
     </li>
   );
 }

@@ -96,12 +96,11 @@ export const demoStore: AdminStore = {
   },
 
   async listPeople() {
-    const { people, gifts } = data();
-    return people.map((p, index) => ({
+    return data().people.map((p, index) => ({
       ...p,
       createdAt: inDays(-5 - index * 20),
+      lastSeenAt: inDays(-index * 3),
       trips: (index * 3) % 5,
-      gifts: gifts.filter((g) => g.userId === p.userId && !g.revokedAt).length,
       platforms: PLATFORMS[index % PLATFORMS.length],
     }));
   },
