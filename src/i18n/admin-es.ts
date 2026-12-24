@@ -1,0 +1,135 @@
+/** Copy for the admin panel. Spanish only: it is an internal tool, and the
+ * people who use it work in Spanish. */
+export const adminCopy = {
+  title: 'Panel de Doku',
+  signOut: 'Salir',
+  demoBanner: 'Datos de ejemplo. Nada de lo que hagas aquí llega a personas reales.',
+
+  nav: {
+    label: 'Secciones',
+    open: 'Abrir el menú',
+    close: 'Cerrar el menú',
+    later: 'Más adelante',
+    gifts: 'Regalos',
+    people: 'Personas',
+    notices: 'Avisos',
+    support: 'Soporte',
+  },
+
+  signIn: {
+    title: 'Panel de Doku',
+    body: 'Entra con la misma cuenta de Google que usas en la app.',
+    button: 'Entrar con Google',
+    error: 'No se pudo iniciar sesión. Inténtalo de nuevo.',
+  },
+  notAdmin: {
+    title: 'Esta cuenta no tiene acceso',
+    body: (email: string) => `Entraste como ${email}. Prueba con otra cuenta.`,
+    button: 'Usar otra cuenta',
+  },
+  loadError: {
+    title: 'No se pudo cargar el panel',
+    body: 'Revisa tu conexión e inténtalo de nuevo.',
+    button: 'Reintentar',
+  },
+
+  give: {
+    title: 'Hacer un regalo',
+    close: 'Cerrar',
+    emailLabel: 'Email de la persona',
+    emailHint: 'El que usa para entrar a Doku.',
+    emailPlaceholder: 'nombre@email.com',
+    search: 'Buscar',
+    searching: 'Buscando',
+    noAccount: 'No hay ninguna cuenta con ese email. Pídele a la persona que lo revise en su perfil de la app.',
+    changePerson: 'Cambiar',
+    kindLabel: 'Qué le regalas',
+    annualTitle: '1 año de Doku Pass',
+    annualBody: 'Todos sus viajes, durante un año desde hoy.',
+    passTitle: 'Trip Pass',
+    passBody: 'Un viaje por pase, sin vencimiento.',
+    annualTaken: (until: string | null) =>
+      until ? `Ya tiene un plan activo hasta el ${until}.` : 'Ya tiene un plan activo.',
+    heldForPlan: 'Podrá usar los pases cuando termine su plan actual.',
+    quantityLabel: 'Cantidad de pases',
+    fewer: 'Quitar un pase',
+    more: 'Agregar un pase',
+    reasonLabel: 'Motivo (opcional)',
+    reasonHint: 'Solo se ve en este panel.',
+    reasonPlaceholder: 'Beta Android',
+    submit: 'Continuar',
+    confirmTitle: 'Confirma el regalo',
+    confirmBody: (gift: string, name: string, email: string) => `${name} (${email}) recibirá: ${gift}.`,
+    confirm: 'Regalar',
+    confirming: 'Regalando',
+    cancel: 'Cancelar',
+    done: (gift: string, name: string) => `Listo. ${name} ya tiene su regalo: ${gift}.`,
+    alreadyGifted: 'Esta persona ya tiene un año regalado y vigente.',
+    alreadySubscribed: 'Esta persona ya paga una suscripción activa.',
+    error: 'No se pudo completar. Revisa la lista de regalos antes de intentarlo de nuevo.',
+    searchError: 'No se pudo buscar. Inténtalo de nuevo.',
+  },
+
+  person: {
+    noName: 'Sin nombre',
+    planFree: 'Sin plan',
+    planPaid: (until: string | null) => (until ? `Suscripción hasta el ${until}` : 'Suscripción activa'),
+    planGift: (until: string | null) => (until ? `Plan regalado hasta el ${until}` : 'Plan regalado sin vencimiento'),
+    passes: (n: number) => (n === 1 ? '1 pase sin usar' : `${n} pases sin usar`),
+  },
+
+  gift: {
+    annual: '1 año de Doku Pass',
+    passes: (n: number) => (n === 1 ? '1 Trip Pass' : `${n} Trip Pass`),
+  },
+
+  list: {
+    title: 'Regalos',
+    subtitle: 'A quién le regalaste qué, y hasta cuándo.',
+    columnPerson: 'Persona',
+    columnGift: 'Regalo',
+    columnStatus: 'Estado',
+    columnGranted: 'Regalado',
+    columnAction: 'Acción',
+    noReason: 'Sin motivo',
+    searchLabel: 'Buscar por nombre, email o motivo',
+    filterLabel: 'Mostrar',
+    filterAll: 'Todos',
+    filterLive: 'Vigentes',
+    filterEnding: 'Vencen pronto',
+    filterOver: 'Terminados',
+    empty: 'Todavía no hay regalos.',
+    noMatches: 'Ningún regalo coincide.',
+    grantedOn: (date: string, by: string | null) => (by ? `Regalado el ${date} por ${by}` : `Regalado el ${date}`),
+    endsOn: (date: string) => `Vence el ${date}`,
+    endedOn: (date: string) => `Venció el ${date}`,
+    revokedOn: (date: string) => `Quitado el ${date}`,
+    used: (used: number, total: number) => `${used} de ${total} usados`,
+    usedIn: (trips: string) => `Usado en ${trips}`,
+    seen: 'La persona ya vio el aviso',
+    revoke: 'Quitar',
+  },
+
+  status: {
+    active: 'Vigente',
+    ending: 'Vence pronto',
+    expired: 'Vencido',
+    unused: 'Sin usar',
+    partial: 'Usado en parte',
+    used: 'Usado',
+    revoked: 'Quitado',
+  },
+
+  revoke: {
+    title: 'Quitar el regalo',
+    annualBody: (name: string) => `${name} perderá el acceso a Doku Pass ahora mismo.`,
+    passBody: (name: string, n: number) =>
+      n === 1
+        ? `${name} perderá el pase que no usó. Los viajes que ya tienen un pase lo conservan.`
+        : `${name} perderá los ${n} pases que no usó. Los viajes que ya tienen un pase lo conservan.`,
+    confirm: 'Quitar',
+    confirming: 'Quitando',
+    cancel: 'Cancelar',
+    error: 'No se pudo quitar el regalo. Recarga la página e inténtalo de nuevo.',
+  },
+};

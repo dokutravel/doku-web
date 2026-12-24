@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
+import { isAdminHost } from '@/lib/admin/is-admin-host';
+import { isDemo } from '@/lib/admin/is-demo';
+import { refreshSession } from '@/lib/admin/refresh-session';
 
 /** Routes that stay public even in coming-soon mode: the app and the store
  * listings link to these (privacy URL is required to publish), so launching
@@ -48,7 +51,20 @@ function gate(request: NextRequest, locale: Locale): NextResponse | null {
   return res;
 }
 
-export function proxy(request: NextRequest) {
+/** The admin subdomain serves `src/app/admin` and nothing else. On any other
+ * host `/admin` falls through to the locale redirect and ends in a 404. */
+async function admin(request: NextRequest): Promise<NextResponse> {
+  const url = request.nextUrl.clone();
+  url.pathname = `/admin${url.pathname === '/' ? '' : url.pathname}`;
+  const res = isDemo() ? NextResponse.rewrite(url) : await refreshSession(request, url);
+  res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  res.headers.set('X-Frame-Options', 'DENY');
+  return res;
+}
+
+export async function proxy(request: NextRequest) {
+  if (isAdminHost(request.headers.get('host'))) return admin(request);
+
   const { pathname } = request.nextUrl;
   // Unprefixed paths always resolve to English — the site defaults to EN and
   // Spanish is an explicit choice (language switcher or /es links).
