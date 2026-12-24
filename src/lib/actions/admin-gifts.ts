@@ -23,12 +23,12 @@ export async function grantGift(input: GrantInput): Promise<GrantResult> {
     quantity,
     reason: String(input.reason ?? '').slice(0, 200),
   });
-  revalidatePath('/admin');
+  revalidatePath('/admin', 'layout');
   return result;
 }
 
 export async function revokeGift(giftId: string): Promise<RevokeResult> {
   const result = await adminStore().revoke(String(giftId));
-  revalidatePath('/admin');
+  revalidatePath('/admin', 'layout');
   return result;
 }

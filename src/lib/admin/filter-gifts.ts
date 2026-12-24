@@ -1,10 +1,8 @@
+import { fold } from '@/lib/admin/fold';
 import { giftStatus, isLive } from '@/lib/admin/gift-status';
 import type { Gift } from '@/lib/admin/types';
 
 export type GiftFilter = 'all' | 'live' | 'ending' | 'over';
-
-/** Lowercase without accents, so "mendez" finds "Méndez". */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function filterGifts(gifts: Gift[], filter: GiftFilter, query: string, now: number): Gift[] {
   const needle = fold(query.trim());

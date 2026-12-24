@@ -14,7 +14,7 @@ export type Section = {
  * `href` here. */
 export const sections: Section[] = [
   { label: adminCopy.nav.gifts, Icon: IoGiftOutline, href: '/' },
-  { label: adminCopy.nav.people, Icon: IoPeopleOutline },
+  { label: adminCopy.nav.people, Icon: IoPeopleOutline, href: '/people' },
   { label: adminCopy.nav.notices, Icon: IoNotificationsOutline },
   { label: adminCopy.nav.support, Icon: IoHelpCircleOutline },
 ];

@@ -93,6 +93,16 @@ export const demoStore: AdminStore = {
     return data().gifts;
   },
 
+  async listPeople() {
+    const { people, gifts } = data();
+    return people.map((p, index) => ({
+      ...p,
+      createdAt: inDays(-5 - index * 20),
+      trips: (index * 3) % 5,
+      gifts: gifts.filter((g) => g.userId === p.userId && !g.revokedAt).length,
+    }));
+  },
+
   async findPerson(email) {
     const found = data().people.find((p) => p.email === email.trim().toLowerCase());
     return found ? { status: 'found', person: found } : { status: 'no_account' };

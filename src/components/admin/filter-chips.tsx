@@ -1,18 +1,16 @@
-import { adminCopy } from '@/i18n/admin-es';
-import type { GiftFilter } from '@/lib/admin/filter-gifts';
-
-const t = adminCopy.list;
-
-const options: { value: GiftFilter; label: string }[] = [
-  { value: 'all', label: t.filterAll },
-  { value: 'live', label: t.filterLive },
-  { value: 'ending', label: t.filterEnding },
-  { value: 'over', label: t.filterOver },
-];
-
-export function FilterChips({ value, onChange }: { value: GiftFilter; onChange: (value: GiftFilter) => void }) {
+export function FilterChips<Value extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly { value: Value; label: string }[];
+  value: Value;
+  onChange: (value: Value) => void;
+}) {
   return (
-    <div role="group" aria-label={t.filterLabel} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((option) => (
         <button
           key={option.value}

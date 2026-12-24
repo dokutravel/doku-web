@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { supabaseServer } from '@/lib/admin/supabase-server';
-import type { AdminStore, Gift } from '@/lib/admin/types';
+import type { AdminStore, Gift, Person } from '@/lib/admin/types';
 
 type GiftRow = {
   id: string;
@@ -19,6 +19,18 @@ type GiftRow = {
   passes_unused: number | null;
   passes_used: number | null;
   trips: string[];
+};
+
+type PersonRow = {
+  user_id: string;
+  email: string;
+  display_name: string | null;
+  plan: Person['plan'];
+  premium_until: string | null;
+  passes_unused: number;
+  trips: number;
+  gifts: number;
+  created_at: string;
 };
 
 /** Every call runs as the signed-in person. The functions behind it check
@@ -53,6 +65,23 @@ export const supabaseStore: AdminStore = {
       passesUnused: row.passes_unused,
       passesUsed: row.passes_used,
       trips: row.trips,
+    }));
+  },
+
+  async listPeople() {
+    const supabase = await supabaseServer();
+    const { data, error } = await supabase.rpc('admin_list_people');
+    if (error) throw new Error(`admin_list_people: ${error.message}`);
+    return (data as PersonRow[]).map((row) => ({
+      userId: row.user_id,
+      email: row.email,
+      name: row.display_name,
+      plan: row.plan,
+      premiumUntil: row.premium_until,
+      passesUnused: row.passes_unused,
+      trips: row.trips,
+      gifts: row.gifts,
+      createdAt: row.created_at,
     }));
   },
 

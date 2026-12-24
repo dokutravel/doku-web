@@ -29,6 +29,14 @@ export type Person = {
   passesUnused: number;
 };
 
+/** A person as listed: what helps decide whether to give them something. */
+export type PersonSummary = Person & {
+  createdAt: string;
+  trips: number;
+  /** Gifts received and not taken back. */
+  gifts: number;
+};
+
 export type GrantInput = {
   email: string;
   kind: GiftKind;
@@ -56,6 +64,8 @@ export type AdminSession =
 export type AdminStore = {
   session(): Promise<AdminSession>;
   listGifts(): Promise<Gift[]>;
+  /** Newest account first. */
+  listPeople(): Promise<PersonSummary[]>;
   findPerson(email: string): Promise<FindResult>;
   grant(input: GrantInput): Promise<GrantResult>;
   revoke(giftId: string): Promise<RevokeResult>;

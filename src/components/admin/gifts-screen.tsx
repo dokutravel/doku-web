@@ -14,8 +14,16 @@ import { adminCopy } from '@/i18n/admin-es';
 import { filterGifts, type GiftFilter } from '@/lib/admin/filter-gifts';
 import type { Gift } from '@/lib/admin/types';
 
+const t = adminCopy.list;
+
+const filters: { value: GiftFilter; label: string }[] = [
+  { value: 'all', label: t.filterAll },
+  { value: 'live', label: t.filterLive },
+  { value: 'ending', label: t.filterEnding },
+  { value: 'over', label: t.filterOver },
+];
+
 export function GiftsScreen({ gifts, now }: { gifts: Gift[]; now: number }) {
-  const t = adminCopy.list;
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<GiftFilter>('all');
   const [giving, setGiving] = useState(false);
@@ -61,7 +69,7 @@ export function GiftsScreen({ gifts, now }: { gifts: Gift[]; now: number }) {
             placeholder={t.searchLabel}
             className={`${fieldClasses} xl:flex-1`}
           />
-          <FilterChips value={filter} onChange={setFilter} />
+          <FilterChips label={t.filterLabel} options={filters} value={filter} onChange={setFilter} />
         </div>
 
         <div className="overflow-hidden rounded-lg border border-card-border bg-surface shadow-card">

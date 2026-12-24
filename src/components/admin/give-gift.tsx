@@ -12,9 +12,18 @@ import type { Person } from '@/lib/admin/types';
 
 /** Two steps on purpose: seeing the person's name before choosing the gift is
  * what catches a mistyped email that belongs to somebody else. */
-export function GiveGift({ onClose, onDone }: { onClose: () => void; onDone: (message: string) => void }) {
+export function GiveGift({
+  initialPerson = null,
+  onClose,
+  onDone,
+}: {
+  /** Skips the search when the person was picked from a list. */
+  initialPerson?: Person | null;
+  onClose: () => void;
+  onDone: (message: string) => void;
+}) {
   const t = adminCopy.give;
-  const [person, setPerson] = useState<Person | null>(null);
+  const [person, setPerson] = useState<Person | null>(initialPerson);
 
   return (
     <SidePanel side="right" label={t.title} onClose={onClose}>
