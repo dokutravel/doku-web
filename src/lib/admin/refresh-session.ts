@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { sessionCookie } from '@/lib/admin/session-cookie';
 import { supabaseEnv } from '@/lib/admin/supabase-env';
 
 /** Rewrites to `url` with a fresh session. Tokens are renewed here because a
@@ -15,7 +16,7 @@ export async function refreshSession(request: NextRequest, url: URL): Promise<Ne
         for (const { name, value } of list) request.cookies.set(name, value);
         response = NextResponse.rewrite(url, { request });
         for (const { name, value, options } of list) {
-          response.cookies.set(name, value, { ...options, httpOnly: true });
+          response.cookies.set(name, value, { ...options, ...sessionCookie });
         }
       },
     },

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
@@ -26,6 +27,7 @@ export function GiftOptionsForm({
   onDone: (message: string) => void;
 }) {
   const t = adminCopy.give;
+  const router = useRouter();
   const hasPlan = person.plan !== 'free';
   const [kind, setKind] = useState<GiftKind>(hasPlan ? 'trip_pass' : 'annual');
   const [quantity, setQuantity] = useState(1);
@@ -49,6 +51,9 @@ export function GiftOptionsForm({
         else setError(t.error);
       } catch {
         setError(t.error);
+        // The gift may have gone through with only its answer lost, and the
+        // message sends the admin to the list to find out.
+        router.refresh();
       }
     });
 
