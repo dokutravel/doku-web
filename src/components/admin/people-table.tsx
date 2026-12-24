@@ -1,4 +1,5 @@
 import { GiveButton } from '@/components/admin/give-button';
+import { PersonName } from '@/components/admin/person-name';
 import { adminCopy } from '@/i18n/admin-es';
 import { formatDate } from '@/lib/admin/format-date';
 import { planLabel } from '@/lib/admin/plan-label';
@@ -30,7 +31,7 @@ export function PeopleTable({
         {people.map((person) => (
           <tr key={person.userId}>
             <th scope="row" className={cell}>
-              <span className="block text-title-medium break-words">{person.name ?? adminCopy.person.noName}</span>
+              <PersonName person={person} />
               <span className="block text-body-medium break-words text-text-secondary">{person.email}</span>
             </th>
             <td className={cell}>

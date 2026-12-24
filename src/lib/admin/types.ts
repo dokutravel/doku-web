@@ -29,12 +29,16 @@ export type Person = {
   passesUnused: number;
 };
 
+export type Platform = 'ios' | 'android';
+
 /** A person as listed: what helps decide whether to give them something. */
 export type PersonSummary = Person & {
   createdAt: string;
   trips: number;
   /** Gifts received and not taken back. */
   gifts: number;
+  /** Where they are signed in. Empty when it is not known. */
+  platforms: Platform[];
 };
 
 export type GrantInput = {

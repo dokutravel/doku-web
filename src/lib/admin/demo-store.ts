@@ -1,11 +1,13 @@
 import 'server-only';
 
-import type { AdminStore, Gift, Person } from '@/lib/admin/types';
+import type { AdminStore, Gift, Person, Platform } from '@/lib/admin/types';
 
 const DAY = 24 * 60 * 60 * 1000;
 const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString();
 
 const ADMIN = 'admin@example.com';
+
+const PLATFORMS: Platform[][] = [['ios'], ['android'], ['android', 'ios'], []];
 
 type DemoData = { people: Person[]; gifts: Gift[] };
 
@@ -100,6 +102,7 @@ export const demoStore: AdminStore = {
       createdAt: inDays(-5 - index * 20),
       trips: (index * 3) % 5,
       gifts: gifts.filter((g) => g.userId === p.userId && !g.revokedAt).length,
+      platforms: PLATFORMS[index % PLATFORMS.length],
     }));
   },
 

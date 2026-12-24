@@ -78,6 +78,11 @@ export const adminCopy = {
     passes: (n: number) => (n === 1 ? '1 pase sin usar' : `${n} pases sin usar`),
   },
 
+  platform: {
+    ios: 'iOS',
+    android: 'Android',
+  },
+
   people: {
     title: 'Personas',
     subtitle: 'Todas las cuentas de Doku, de la más nueva a la más antigua.',
@@ -94,6 +99,8 @@ export const adminCopy = {
     filterFree: 'Sin plan',
     filterComp: 'Plan regalado',
     filterPremium: 'Con suscripción',
+    platformLabel: 'Teléfono',
+    platformAny: 'Cualquier teléfono',
     count: (n: number) => (n === 1 ? '1 persona' : `${n} personas`),
     trips: (n: number) => (n === 1 ? '1 viaje' : `${n} viajes`),
     gifts: (n: number) => (n === 1 ? '1 regalo' : `${n} regalos`),

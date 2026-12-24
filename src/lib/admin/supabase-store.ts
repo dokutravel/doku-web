@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { supabaseServer } from '@/lib/admin/supabase-server';
-import type { AdminStore, Gift, Person } from '@/lib/admin/types';
+import type { AdminStore, Gift, Person, Platform } from '@/lib/admin/types';
 
 type GiftRow = {
   id: string;
@@ -30,6 +30,7 @@ type PersonRow = {
   passes_unused: number;
   trips: number;
   gifts: number;
+  platforms: Platform[];
   created_at: string;
 };
 
@@ -81,6 +82,7 @@ export const supabaseStore: AdminStore = {
       passesUnused: row.passes_unused,
       trips: row.trips,
       gifts: row.gifts,
+      platforms: row.platforms,
       createdAt: row.created_at,
     }));
   },
