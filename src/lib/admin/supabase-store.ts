@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { after } from 'next/server';
+
 import { supabaseServer } from '@/lib/admin/supabase-server';
 import type { AdminStore, Gift, Person, Platform } from '@/lib/admin/types';
 
@@ -118,7 +120,16 @@ export const supabaseStore: AdminStore = {
       p_message: message,
     });
     if (error) return { status: 'error' };
-    return { status: data.granted ? 'ok' : data.reason };
+    if (!data.granted) return { status: data.reason };
+    // After the response: the gift is already theirs, and a push that fails
+    // must not read as a gift that did.
+    after(async () => {
+      const { error: pushError } = await supabase.functions.invoke('notify-gift', {
+        body: { giftId: data.gift_id },
+      });
+      if (pushError) console.error('notify-gift:', pushError.message);
+    });
+    return { status: 'ok' };
   },
 
   async revoke(giftId) {
