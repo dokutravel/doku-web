@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
-import { fieldClasses } from '@/components/admin/field-classes';
+import { GiftNoteField } from '@/components/admin/gift-note-field';
 import { KindOption } from '@/components/admin/kind-option';
 import { PersonCard } from '@/components/admin/person-card';
 import { QuantityStepper } from '@/components/admin/quantity-stepper';
@@ -31,6 +31,7 @@ export function GiftOptionsForm({
   const hasPlan = person.plan !== 'free';
   const [kind, setKind] = useState<GiftKind>(hasPlan ? 'trip_pass' : 'annual');
   const [quantity, setQuantity] = useState(1);
+  const [message, setMessage] = useState('');
   const [reason, setReason] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +44,7 @@ export function GiftOptionsForm({
     start(async () => {
       setError(null);
       try {
-        const { status } = await grantGift({ email: person.email, kind, quantity, reason });
+        const { status } = await grantGift({ email: person.email, kind, quantity, reason, message });
         if (status === 'ok') onDone(t.done(label, name));
         else if (status === 'already_gifted') setError(t.alreadyGifted);
         else if (status === 'already_subscribed') setError(t.alreadySubscribed);
@@ -89,25 +90,23 @@ export function GiftOptionsForm({
 
       {kind === 'trip_pass' && <QuantityStepper value={quantity} onChange={setQuantity} />}
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="gift-reason" className="text-title-small">
-          {t.reasonLabel}
-        </label>
-        <input
-          id="gift-reason"
-          type="text"
-          maxLength={200}
-          autoComplete="off"
-          value={reason}
-          onChange={(event) => setReason(event.target.value)}
-          placeholder={t.reasonPlaceholder}
-          aria-describedby="gift-reason-hint"
-          className={fieldClasses}
-        />
-        <p id="gift-reason-hint" className="text-body-medium text-text-secondary">
-          {t.reasonHint}
-        </p>
-      </div>
+      <GiftNoteField
+        id="gift-message"
+        label={t.messageLabel}
+        hint={t.messageHint}
+        placeholder={t.messagePlaceholder}
+        rows={3}
+        value={message}
+        onChange={setMessage}
+      />
+      <GiftNoteField
+        id="gift-reason"
+        label={t.reasonLabel}
+        hint={t.reasonHint}
+        placeholder={t.reasonPlaceholder}
+        value={reason}
+        onChange={setReason}
+      />
 
       <div className="mt-auto grid gap-2 pt-2 sm:grid-cols-2">
         <Button variant="secondary" onClick={onCancel} className="max-sm:hidden">

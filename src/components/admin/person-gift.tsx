@@ -17,6 +17,7 @@ export function PersonGift({ gift, now, onRevoke }: { gift: Gift; now: number; o
       <div className="min-w-0 flex-1 text-body-medium break-words text-text-secondary">
         <p className="text-title-small text-text">{giftLabel(gift.kind, gift.quantity)}</p>
         {detail && <p className="text-text-muted">{detail}</p>}
+        {gift.message && <p className="text-text-muted">{t.message(gift.message)}</p>}
         <p>{t.grantedOn(formatDate(gift.grantedAt), gift.grantedBy)}</p>
         {gift.seenAt && <p>{t.seen}</p>}
       </div>

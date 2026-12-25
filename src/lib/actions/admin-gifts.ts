@@ -22,6 +22,7 @@ export async function grantGift(input: GrantInput): Promise<GrantResult> {
     kind,
     quantity,
     reason: String(input.reason ?? '').slice(0, 200),
+    message: String(input.message ?? '').slice(0, 200),
   });
   revalidatePath('/admin', 'layout');
   return result;

@@ -11,6 +11,7 @@ type GiftRow = {
   kind: Gift['kind'];
   quantity: number;
   reason: string | null;
+  message: string | null;
   granted_by_email: string | null;
   granted_at: string;
   expires_at: string | null;
@@ -58,6 +59,7 @@ export const supabaseStore: AdminStore = {
       kind: row.kind,
       quantity: row.quantity,
       reason: row.reason,
+      message: row.message,
       grantedBy: row.granted_by_email,
       grantedAt: row.granted_at,
       expiresAt: row.expires_at,
@@ -106,13 +108,14 @@ export const supabaseStore: AdminStore = {
     };
   },
 
-  async grant({ email, kind, quantity, reason }) {
+  async grant({ email, kind, quantity, reason, message }) {
     const supabase = await supabaseServer();
     const { data, error } = await supabase.rpc('admin_grant_gift', {
       p_email: email,
       p_kind: kind,
       p_quantity: quantity,
       p_reason: reason,
+      p_message: message,
     });
     if (error) return { status: 'error' };
     return { status: data.granted ? 'ok' : data.reason };

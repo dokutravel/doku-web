@@ -7,7 +7,10 @@ export type Gift = {
   name: string | null;
   kind: GiftKind;
   quantity: number;
+  /** Internal note. */
   reason: string | null;
+  /** What the person reads when they open the gift. */
+  message: string | null;
   grantedBy: string | null;
   grantedAt: string;
   expiresAt: string | null;
@@ -49,6 +52,7 @@ export type GrantInput = {
   kind: GiftKind;
   quantity: number;
   reason: string;
+  message: string;
 };
 
 export type GrantResult =

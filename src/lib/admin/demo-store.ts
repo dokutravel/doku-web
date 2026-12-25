@@ -31,6 +31,7 @@ function gift(id: string, to: Person, fields: Partial<Gift>): Gift {
     kind: 'annual',
     quantity: 1,
     reason: 'Beta Android',
+    message: null,
     grantedBy: ADMIN,
     grantedAt: inDays(-2),
     expiresAt: null,
@@ -110,7 +111,7 @@ export const demoStore: AdminStore = {
     return found ? { status: 'found', person: found } : { status: 'no_account' };
   },
 
-  async grant({ email, kind, quantity, reason }) {
+  async grant({ email, kind, quantity, reason, message }) {
     const to = data().people.find((p) => p.email === email.trim().toLowerCase());
     if (!to) return { status: 'no_account' };
     if (kind === 'annual') {
@@ -126,6 +127,7 @@ export const demoStore: AdminStore = {
         kind,
         quantity,
         reason: reason.trim() || null,
+        message: message.trim() || null,
         grantedAt: inDays(0),
         expiresAt: kind === 'annual' ? to.premiumUntil : null,
         passesUnused: kind === 'trip_pass' ? quantity : null,
