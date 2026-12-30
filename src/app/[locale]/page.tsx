@@ -9,7 +9,7 @@ import { HowItWorks } from '@/components/landing/how-it-works';
 import { Support } from '@/components/landing/support';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { languageAlternates, localeUrl, siteUrl } from '@/lib/site';
+import { languageAlternates, localeUrl, playStoreUrl, siteUrl } from '@/lib/site';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
@@ -50,8 +50,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           name: 'Doku',
           description: t.meta.homeDescription,
           applicationCategory: 'TravelApplication',
-          operatingSystem: 'iOS, Android',
+          operatingSystem: 'Android',
           url: siteUrl,
+          installUrl: playStoreUrl,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         }}
       />

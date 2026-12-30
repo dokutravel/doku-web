@@ -10,7 +10,7 @@ export const es: Dictionary = {
     features: 'Funciones',
     faq: 'FAQ',
     agencies: 'Para agencias',
-    joinWaitlist: 'Unirme a la lista de espera',
+    download: 'Descargar',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
   },
@@ -18,24 +18,16 @@ export const es: Dictionary = {
     title: 'Aterriza con todas tus reservas a mano.',
     subtitle:
       'Basta de buscar entre capturas de pantalla o mails. Doku organiza tus documentos en un itinerario de viaje, listos para usar offline.',
-    badge: 'Beta privada — únete antes',
-    ctaLead: '¡Sé de los primeros en probar Doku!',
+    badge: 'Disponible en Android',
+    ctaLead: 'Descarga Doku y empieza con tu primer viaje gratis.',
     chips: {
-      platforms: 'iOS y Android',
       offline: 'Funciona sin conexión',
       free: 'Tu primer viaje, gratis',
     },
   },
-  waitlist: {
-    intro: 'Doku está en beta privada. Deja tu email y te avisaremos en cuanto esté disponible.',
-    placeholder: 'tu@email.com',
-    submit: 'Avísame',
-    submitting: 'Enviando…',
-    privacyNote: 'Un solo email cuando lancemos. Nada de spam.',
-    success: '¡Listo! Te escribiremos en cuanto Doku esté disponible.',
-    duplicate: 'Ese email ya está en la lista — ¡gracias por el entusiasmo!',
-    invalidEmail: 'Ese email no parece válido.',
-    error: 'Algo salió mal. Inténtalo de nuevo en un minuto.',
+  stores: {
+    playStore: 'Descargar en Google Play',
+    appStoreSoon: 'Próximamente en App Store',
   },
   how: {
     label: 'Cómo funciona',
@@ -139,7 +131,7 @@ export const es: Dictionary = {
       },
       {
         q: '¿iPhone o Android?',
-        a: 'Ambos. Doku está construida para iOS y Android desde el día uno, en inglés y español.',
+        a: 'Doku está disponible en Android. La versión para iPhone llegará próximamente. Ambas están en español e inglés.',
       },
     ],
   },
@@ -154,7 +146,7 @@ export const es: Dictionary = {
   },
   finalCta: {
     title: 'Tus vouchers y reservas de viaje, convertidos en un itinerario',
-    body: 'Únete a la lista de espera y sé de los primeros cuando Doku lance.',
+    body: 'Descarga Doku y empieza con tu primer viaje gratis.',
   },
   phone: {
     title: 'Viajes',
@@ -222,11 +214,8 @@ export const es: Dictionary = {
     submitting: 'Enviando…',
     success: '¡Gracias! Nos pondremos en contacto pronto.',
     duplicate: 'Ya tenemos tu contacto — ¡te escribiremos pronto!',
+    invalidEmail: 'Ese email no parece válido.',
     error: 'Algo salió mal. Inténtalo de nuevo en un minuto.',
-  },
-  comingSoon: {
-    title: 'Aquí se está construyendo algo bueno.',
-    body: 'Doku organizará tus documentos y reservas de viaje — compartes una reserva y tu viaje se arma solo. Tienes todos los comprobantes de reservas, en un solo lugar. Estamos dando los últimos toques.',
   },
   legal: {
     badgeLegal: 'Legal',
@@ -245,7 +234,7 @@ export const es: Dictionary = {
     hasApp: 'Si ya tienes Doku, se abre en la aplicación. Si no, sigue leyendo.',
     openApp: 'Abrir en Doku',
     getApp: 'Consigue Doku para aceptarla',
-    storesSoon: 'Doku está en beta privada. Déjanos tu correo y te enviamos el enlace en cuanto esté disponible.',
+    storesBody: 'Instala Doku desde Google Play. La versión para iPhone llegará próximamente.',
     whatIsIt: 'Qué incluye',
     point1: 'Todas las reservas del viaje en un solo lugar, ordenadas por día.',
     point2: 'Disponibles sin conexión, para los momentos sin señal.',

@@ -1,4 +1,4 @@
-export type LeadKind = 'waitlist' | 'agency';
+export type LeadKind = 'agency';
 
 export type Lead = {
   kind: LeadKind;

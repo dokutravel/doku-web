@@ -56,8 +56,10 @@ export function PrivacyEn() {
           of your documents.
         </li>
         <li>
-          <strong>On this website:</strong> if you join the waitlist, we store your email only
-          to let you know about the launch. The site uses no tracking cookies.
+          <strong>On this website:</strong> if you fill in the agency form, we store your name,
+          email, agency name and message only to reply to you. If you joined the waitlist before
+          launch, we use your email only to let you know that Doku is available. The site uses
+          no tracking cookies.
         </li>
       </ul>
 
@@ -83,7 +85,8 @@ export function PrivacyEn() {
           the product is used, with metrics that do not identify you.
         </li>
         <li>
-          <strong>Consent:</strong> notifications, the waitlist and optional communications.
+          <strong>Consent:</strong> notifications, forms on this website and optional
+          communications.
           You can withdraw it at any time.
         </li>
         <li>
@@ -119,9 +122,14 @@ export function PrivacyEn() {
 
       <h2>Where and how it is stored</h2>
       <p>
-        Your data is stored in Supabase, encrypted in transit (TLS) and at rest. Row-level
-        security rules restrict access so that each document can only be seen by its owner
-        and by members of the trips it was explicitly shared with.
+        Your data is stored in Supabase, encrypted in transit (TLS) and at rest. Between
+        users, row-level security rules restrict access so that each document can only be seen
+        by its owner and by members of the trips it was explicitly shared with.
+      </p>
+      <p>
+        The people on the Doku team who operate the service can technically access stored
+        data. We only do so when it is needed to answer a support request from you, fix a
+        technical problem or meet a legal obligation, and never for any other purpose.
       </p>
       <p>
         <strong>Security incidents.</strong> If we detect a security incident affecting your

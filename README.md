@@ -2,13 +2,13 @@
 
 Marketing site + legal pages for [Doku](https://dokutravel.com), the travel-document
 app. Next.js (App Router) · Tailwind CSS v4 · TypeScript. No database of its own —
-waitlist/agency leads are inserted into the app's Supabase project.
+agency leads are inserted into the app's Supabase project.
 
 ## Pages
 
 | Route | What |
 | --- | --- |
-| `/es` · `/en` | Landing: hero + waitlist, how it works, features, FAQ (with JSON-LD) |
+| `/es` · `/en` | Landing: hero + store buttons, how it works, features, FAQ (with JSON-LD) |
 | `/{locale}/agencias` | Travel-agency pitch + interest form |
 | `/{locale}/privacy` | Privacy policy |
 | `/{locale}/terms` | Terms of service |
@@ -26,7 +26,7 @@ cp .env.example .env.local   # fill in Supabase URL + anon key (leads form)
 npm run dev
 ```
 
-Without the env vars the site works fully; the waitlist form returns the friendly
+Without the env vars the site works fully; the agency form returns the friendly
 error message on submit.
 
 ### Leads table
@@ -52,7 +52,7 @@ Manrope with size-based (not weight-based) hierarchy.
   style a button inline. The hover is the only web-only addition.
 - The logo is `public/brand/doku-logo.svg` — mark and wordmark as one asset, so
   their proportions never drift. Render it through `<Logo />` (header, footer,
-  invite, coming-soon); the social image embeds the same file. Never redraw it.
+  invite); the social image embeds the same file. Never redraw it.
   The favicons (`src/app/icon.png`, `apple-icon.png`) are separate files.
 
 ## i18n
@@ -69,22 +69,10 @@ npm run typecheck && npm run lint && npm run build
 
 Same three steps run in CI (`.github/workflows/ci.yml`).
 
-## Coming-soon mode
-
-`SITE_MODE=coming-soon` (set **only on Vercel's Production environment** until
-launch) makes marketing routes show the under-construction page — waitlist
-included, `X-Robots-Tag: noindex`. The **legal pages stay public**
-(`/privacy`, `/terms`, `/account-deletion`, `/support`): the app and the store
-listings link to them, so the web launches before the product does. Future
-functional routes (e.g. `/invite/[token]`) join the public list in
-`PUBLIC_PATHS` (`src/proxy.ts`). **Launching the site = removing the env var.**
-
 ## Environments
 
-- **Production** — `main` → `dokutravel.com`: under construction + public legal
-  pages (via `SITE_MODE=coming-soon`) until launch. Prod Supabase env vars.
-- **Dev** — `dev` branch → `dev.dokutravel.com`: the full site, always (no
-  `SITE_MODE`). Assign the domain to the branch in Vercel → Settings → Domains.
+- **Production** — `main` → `dokutravel.com`: the full site. Prod Supabase env vars.
+- **Dev** — `dev` branch → `dev.dokutravel.com`: the full site. Assign the domain to the branch in Vercel → Settings → Domains.
   Point the Preview environment's Supabase vars at DokuBE-dev so test leads never
   land in prod. Non-production deploys send `noindex` automatically.
 - **PR previews** — every branch/PR gets an auto Vercel URL with the Preview env.

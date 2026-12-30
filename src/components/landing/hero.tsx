@@ -1,15 +1,13 @@
 import {
   IoCloudOfflineOutline,
   IoGiftOutline,
-  IoPhonePortraitOutline,
   IoSparkles,
 } from 'react-icons/io5';
 
-import { ButtonLink } from '@/components/button-link';
 import { Container } from '@/components/container';
 import { PhoneMock } from '@/components/phone-mock';
+import { StoreButtons } from '@/components/store-buttons';
 import type { Dictionary } from '@/i18n/en';
-import { waitlistUrl } from '@/lib/site';
 
 export function Hero({ t }: { t: Dictionary }) {
   return (
@@ -22,15 +20,11 @@ export function Hero({ t }: { t: Dictionary }) {
           </span>
           <h1 className="text-display-small text-text sm:text-display-medium">{t.hero.title}</h1>
           <p className="text-body-large text-text-secondary">{t.hero.subtitle}</p>
-          <div className="flex flex-col items-start gap-3">
+          <div id="download" className="flex scroll-mt-24 flex-col items-start gap-3">
             <p className="text-title-medium text-text">{t.hero.ctaLead}</p>
-            <ButtonLink href={waitlistUrl}>{t.nav.joinWaitlist}</ButtonLink>
+            <StoreButtons t={t} />
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="flex items-center gap-1.5 text-body-small text-text-secondary">
-              <IoPhonePortraitOutline size={14} />
-              {t.hero.chips.platforms}
-            </span>
             <span className="flex items-center gap-1.5 text-body-small text-text-secondary">
               <IoCloudOfflineOutline size={14} />
               {t.hero.chips.offline}

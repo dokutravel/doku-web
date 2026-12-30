@@ -61,7 +61,7 @@ export default async function AgenciesPage({ params }: PageProps<'/[locale]/agen
           <div className="mt-8">
             <AgencyForm
               locale={locale}
-              labels={{ ...t.agencies, invalidEmail: t.waitlist.invalidEmail }}
+              labels={t.agencies}
             />
           </div>
         </Container>

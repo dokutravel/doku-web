@@ -1,7 +1,6 @@
-import { ButtonLink } from '@/components/button-link';
 import { Container } from '@/components/container';
+import { StoreButtons } from '@/components/store-buttons';
 import type { Dictionary } from '@/i18n/en';
-import { waitlistUrl } from '@/lib/site';
 
 export function FinalCta({ t }: { t: Dictionary }) {
   return (
@@ -13,7 +12,7 @@ export function FinalCta({ t }: { t: Dictionary }) {
           </h2>
           <p className="mt-3 text-body-large text-text-secondary">{t.finalCta.body}</p>
           <div className="mt-8 flex justify-center">
-            <ButtonLink href={waitlistUrl}>{t.nav.joinWaitlist}</ButtonLink>
+            <StoreButtons t={t} />
           </div>
         </div>
       </Container>
