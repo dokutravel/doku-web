@@ -7,7 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Language
 
 All code — comments, identifiers, docs — is written in English. Spanish belongs only
-in `src/i18n/es.ts` and the Spanish legal content in `src/content/*-es.tsx`.
+in `src/i18n/es.ts`, the admin panel's `src/i18n/admin-es.ts` (Spanish only, it is an
+internal tool) and the Spanish legal content in `src/content/*-es.tsx`.
 
 # Design system
 
@@ -33,7 +34,7 @@ This site uses Doku's design system, ported from the app repo. Read the README's
 - Copy lives in the typed dictionaries `src/i18n/{en,es}.ts` — English is the
   reference shape; TypeScript enforces key parity. Long legal prose lives in
   `src/content/` as per-locale TSX.
-- All pages live under `src/app/[locale]/`; locale negotiation is in `src/proxy.ts`.
+- All public pages live under `src/app/[locale]/`; locale negotiation is in `src/proxy.ts`.
   New pages must set `alternates` metadata via `languageAlternates()` from
   `src/lib/site.ts` and be added to `src/app/sitemap.ts`.
 

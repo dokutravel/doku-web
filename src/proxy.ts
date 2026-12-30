@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
+import { isAdminHost } from '@/lib/admin/is-admin-host';
+import { isDemo } from '@/lib/admin/is-demo';
+import { refreshSession } from '@/lib/admin/refresh-session';
 
 /** `/invite/<token>`, before a locale has been chosen for it. */
 function isInvitePath(pathname: string): boolean {
@@ -11,7 +14,20 @@ function pathLocale(pathname: string): Locale | null {
   return locales.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)) ?? null;
 }
 
-export function proxy(request: NextRequest) {
+/** The admin subdomain serves `src/app/admin` and nothing else. On any other
+ * host `/admin` falls through to the locale redirect and ends in a 404. */
+async function admin(request: NextRequest): Promise<NextResponse> {
+  const url = request.nextUrl.clone();
+  url.pathname = `/admin${url.pathname === '/' ? '' : url.pathname}`;
+  const res = isDemo() ? NextResponse.rewrite(url) : await refreshSession(request, url);
+  res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  res.headers.set('X-Frame-Options', 'DENY');
+  return res;
+}
+
+export async function proxy(request: NextRequest) {
+  if (isAdminHost(request.headers.get('host'))) return admin(request);
+
   const { pathname } = request.nextUrl;
   if (pathLocale(pathname)) return;
 

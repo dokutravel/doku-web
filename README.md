@@ -34,6 +34,23 @@ error message on submit.
 Run `supabase/web_leads.sql` once in the PROD Supabase project (SQL editor).
 RLS allows INSERT only; leads are read from the Supabase dashboard.
 
+## Admin panel
+
+`admin.<domain>` serves `src/app/admin`: giving plans and trip passes away, and
+seeing who has what. The proxy routes that subdomain there and nowhere else, so
+`/admin` on the public site is a 404.
+
+Look at it with sample data, no login and no database:
+
+```bash
+ADMIN_DEMO=1 npm run dev   # then open http://admin.localhost:3000
+```
+
+It uses the site's own `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Every call runs as
+the signed-in person and the database checks them against `admin_users`; adding
+an admin is described in the app repo's `docs/REVENUECAT.md`. Google sign-in
+needs `https://admin.<domain>/auth/callback` in Supabase's redirect URLs.
+
 ## Design system
 
 The visual language is Doku's: cream background, one lime-green brand accent,

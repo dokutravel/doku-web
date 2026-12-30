@@ -180,6 +180,7 @@
   /* Shadow.card */
   --shadow-*: initial;
   --shadow-card: 0 6px 16px 0 rgb(11 18 32 / 0.05);
+  --shadow-panel: -12px 0 32px 0 rgb(11 18 32 / 0.1);
   /* Deep drop for the hero device illustration only. */
   --shadow-phone: 0 24px 60px 0 rgb(0 0 0 / 0.28);
 
