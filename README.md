@@ -44,11 +44,13 @@ Look at it with sample data, no login and no database:
 
 ```bash
 ADMIN_DEMO=1 npm run dev   # then open http://admin.localhost:3000
+ADMIN_DEMO=1 ADMIN_DEMO_ROLE=viewer npm run dev   # as another role sees it
 ```
 
 It uses the site's own `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Every call runs as
-the signed-in person and the database checks them against `admin_users`; adding
-an admin is described in the app repo's `docs/REVENUECAT.md`. Google sign-in
+the signed-in person and the database checks their role in `admin_users`. A
+superadmin manages the team at `/team`; setting the first one is described in the
+app repo's `docs/REVENUECAT.md`. Google sign-in
 needs `https://admin.<domain>/auth/callback` in Supabase's redirect URLs.
 
 ## Design system

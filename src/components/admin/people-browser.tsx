@@ -25,6 +25,7 @@ export function PeopleBrowser<Filter extends string>({
   searchLabel,
   people,
   now,
+  editable,
   filters,
   matches,
   columns,
@@ -36,6 +37,8 @@ export function PeopleBrowser<Filter extends string>({
   searchLabel: string;
   people: PersonWithGifts[];
   now: number;
+  /** Whether this admin may give and take back gifts. */
+  editable: boolean;
   /** The first one is what the section opens with. */
   filters: readonly [{ value: Filter; label: string }, ...{ value: Filter; label: string }[]];
   matches: (person: PersonWithGifts, filter: Filter) => boolean;
@@ -132,6 +135,7 @@ export function PeopleBrowser<Filter extends string>({
           key={open.userId}
           person={open}
           now={now}
+          editable={editable}
           onClose={() => setOpenId(null)}
           onGive={() => give(open)}
           onRevoke={(gift) => {

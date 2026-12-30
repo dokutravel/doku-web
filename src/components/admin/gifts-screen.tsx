@@ -17,7 +17,16 @@ const t = adminCopy.list;
 
 /** Everybody, by what they were given. A person with several gifts shows the
  * one that matters most; the rest are in their details. */
-export function GiftsScreen({ people, now }: { people: PersonWithGifts[]; now: number }) {
+export function GiftsScreen({
+  people,
+  now,
+  editable,
+}: {
+  people: PersonWithGifts[];
+  now: number;
+  /** Whether this admin may give and take back gifts. */
+  editable: boolean;
+}) {
   const kept = (person: PersonWithGifts) => keptGifts(person.gifts, now);
   return (
     <PeopleBrowser
@@ -26,6 +35,7 @@ export function GiftsScreen({ people, now }: { people: PersonWithGifts[]; now: n
       searchLabel={t.searchLabel}
       people={people}
       now={now}
+      editable={editable}
       filters={[
         { value: 'all', label: adminCopy.people.filterAll },
         { value: 'ungifted', label: t.filterUngifted },
@@ -65,11 +75,15 @@ export function GiftsScreen({ people, now }: { people: PersonWithGifts[]; now: n
             return gift ? formatDate(gift.grantedAt) : null;
           },
         },
-        {
-          label: t.columnAction,
-          width: 12,
-          render: (person) => <GiveButton person={person} onClick={() => give(person)} />,
-        },
+        ...(editable
+          ? [
+              {
+                label: t.columnAction,
+                width: 12,
+                render: (person: PersonWithGifts) => <GiveButton person={person} onClick={() => give(person)} />,
+              },
+            ]
+          : []),
       ]}
       rowDetail={(person) => {
         const [gift, ...rest] = kept(person);
@@ -84,7 +98,7 @@ export function GiftsScreen({ people, now }: { people: PersonWithGifts[]; now: n
           .filter(Boolean)
           .join(' · ');
       }}
-      rowAction={(person, give) => <GiveButton person={person} onClick={give} />}
+      rowAction={editable ? (person, give) => <GiveButton person={person} onClick={give} /> : undefined}
     />
   );
 }

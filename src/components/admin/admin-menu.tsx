@@ -4,9 +4,20 @@ import { sections } from '@/components/admin/sections';
 import { Logo } from '@/components/logo';
 import { adminCopy } from '@/i18n/admin-es';
 import { signOut } from '@/lib/actions/admin-session';
+import type { AdminRole } from '@/lib/admin/types';
 
 /** What the sidebar and the phone menu both hold. */
-export function AdminMenu({ email, demo, current }: { email: string; demo: boolean; current: string }) {
+export function AdminMenu({
+  email,
+  role,
+  demo,
+  current,
+}: {
+  email: string;
+  role: AdminRole;
+  demo: boolean;
+  current: string;
+}) {
   const planned = sections.filter((section) => !section.href);
   return (
     <div className="flex min-h-full flex-1 flex-col gap-8">
@@ -16,8 +27,9 @@ export function AdminMenu({ email, demo, current }: { email: string; demo: boole
       <nav aria-label={adminCopy.nav.label} className="flex flex-col gap-6">
         <ul className="flex flex-col gap-1">
           {sections.map(
-            ({ label, Icon, href }) =>
-              href && (
+            ({ label, Icon, href, onlyFor }) =>
+              href &&
+              (!onlyFor || onlyFor === role) && (
                 <li key={label}>
                   <Link
                     href={href}
@@ -47,6 +59,7 @@ export function AdminMenu({ email, demo, current }: { email: string; demo: boole
       </nav>
       <div className="mt-auto px-3">
         <p className="text-body-medium break-words text-text-secondary">{email}</p>
+        <p className="text-label-medium text-text-secondary">{adminCopy.roles[role].name}</p>
         {/* The demo has no session to close. */}
         {!demo && (
           <form action={signOut}>

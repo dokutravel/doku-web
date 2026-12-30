@@ -1,6 +1,7 @@
 import 'server-only';
 
-import type { AdminStore, Gift, Person, Platform } from '@/lib/admin/types';
+import { isRole } from '@/lib/admin/is-role';
+import type { AdminStore, Gift, Person, Platform, TeamMember } from '@/lib/admin/types';
 
 const DAY = 24 * 60 * 60 * 1000;
 const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString();
@@ -9,7 +10,7 @@ const ADMIN = 'admin@example.com';
 
 const PLATFORMS: Platform[][] = [['ios'], ['android'], ['android', 'ios'], []];
 
-type DemoData = { people: Person[]; gifts: Gift[] };
+type DemoData = { people: Person[]; gifts: Gift[]; team: TeamMember[] };
 
 function person(id: string, name: string, plan: Person['plan'], until: string | null, passes: number): Person {
   return {
@@ -44,6 +45,15 @@ function gift(id: string, to: Person, fields: Partial<Gift>): Gift {
   };
 }
 
+function member(id: string, name: string, role: TeamMember['role'], addedBy: string | null): TeamMember {
+  const email = `${id}@example.com`;
+  return { userId: id, email, name, role, addedAt: inDays(-30), addedBy, isSelf: email === ADMIN };
+}
+
+/** Whether taking this person's superadmin away would leave the panel without one. */
+const isLastSuperadmin = (target: TeamMember) =>
+  target.role === 'superadmin' && data().team.filter((m) => m.role === 'superadmin').length === 1;
+
 function seed(): DemoData {
   const ana = person('ana', 'Ana Ruiz', 'comp', inDays(363), 0);
   const leo = person('leo', 'Leo Méndez', 'free', null, 1);
@@ -52,6 +62,11 @@ function seed(): DemoData {
   const julia = person('julia', 'Julia Costa', 'premium', inDays(200), 0);
   const nico = person('nico', 'Nico Ferrer', 'free', null, 0);
   return {
+    team: [
+      member('admin', 'Vera Sosa', 'superadmin', null),
+      member('mateo', 'Mateo Rey', 'admin', ADMIN),
+      member('julia', 'Julia Costa', 'viewer', ADMIN),
+    ],
     people: [ana, leo, sofia, tomas, julia, nico],
     gifts: [
       gift('g1', ana, { expiresAt: inDays(363), seenAt: inDays(-1) }),
@@ -89,7 +104,9 @@ const data = () => (holder.__adminDemo ??= seed());
 
 export const demoStore: AdminStore = {
   async session() {
-    return { status: 'admin', email: ADMIN };
+    // ADMIN_DEMO_ROLE=viewer shows the panel as that role sees it.
+    const role = process.env.ADMIN_DEMO_ROLE;
+    return { status: 'admin', email: ADMIN, role: isRole(role) ? role : 'superadmin' };
   },
 
   async listGifts() {
@@ -149,6 +166,34 @@ export const demoStore: AdminStore = {
       target.passesUnused = 0;
     }
     target.revokedAt = inDays(0);
+    return { status: 'ok' };
+  },
+
+  async listTeam() {
+    return data().team;
+  },
+
+  async addMember(userId, role) {
+    const found = data().people.find((p) => p.userId === userId);
+    if (!found) return { status: 'no_account' };
+    if (data().team.some((m) => m.userId === userId)) return { status: 'already_member' };
+    data().team.push({ ...member(userId, found.name ?? '', role, ADMIN), addedAt: inDays(0) });
+    return { status: 'ok' };
+  },
+
+  async setMemberRole(userId, role) {
+    const target = data().team.find((m) => m.userId === userId);
+    if (!target) return { status: 'not_found' };
+    if (role !== 'superadmin' && isLastSuperadmin(target)) return { status: 'last_superadmin' };
+    target.role = role;
+    return { status: 'ok' };
+  },
+
+  async removeMember(userId) {
+    const target = data().team.find((m) => m.userId === userId);
+    if (!target) return { status: 'not_found' };
+    if (isLastSuperadmin(target)) return { status: 'last_superadmin' };
+    data().team = data().team.filter((m) => m !== target);
     return { status: 'ok' };
   },
 };
