@@ -57,8 +57,10 @@ export function PrivacyEs() {
           nombre, tu email ni el contenido de tus documentos.
         </li>
         <li>
-          <strong>En esta web:</strong> si te sumas a la lista de espera, guardamos tu email
-          solo para avisarte del lanzamiento. El sitio no usa cookies de seguimiento.
+          <strong>En esta web:</strong> si completas el formulario para agencias, guardamos tu
+          nombre, tu email, el nombre de tu agencia y tu mensaje solo para responderte. Si te
+          sumaste a la lista de espera antes del lanzamiento, usamos tu email solo para
+          avisarte de que Doku está disponible. El sitio no usa cookies de seguimiento.
         </li>
       </ul>
 
@@ -84,8 +86,8 @@ export function PrivacyEs() {
           producto con métricas que no te identifican.
         </li>
         <li>
-          <strong>Consentimiento:</strong> notificaciones, lista de espera y comunicaciones
-          opcionales. Puedes retirarlo en cualquier momento.
+          <strong>Consentimiento:</strong> notificaciones, formularios de esta web y
+          comunicaciones opcionales. Puedes retirarlo en cualquier momento.
         </li>
         <li>
           <strong>Obligación legal:</strong> conservar los registros de compras durante el
@@ -122,9 +124,16 @@ export function PrivacyEs() {
 
       <h2>Dónde y cómo se almacenan</h2>
       <p>
-        Tus datos se guardan en Supabase, cifrados en tránsito (TLS) y en reposo. Las reglas
-        de seguridad a nivel de fila limitan el acceso para que cada documento solo lo vean su
-        dueño y los miembros de los viajes con los que se compartió explícitamente.
+        Tus datos se guardan en Supabase, cifrados en tránsito (TLS) y en reposo. Entre
+        usuarios, las reglas de seguridad a nivel de fila limitan el acceso para que cada
+        documento solo lo vean su dueño y los miembros de los viajes con los que se compartió
+        explícitamente.
+      </p>
+      <p>
+        Las personas del equipo de Doku que operan el servicio pueden acceder técnicamente a
+        los datos almacenados. Solo lo hacemos cuando es necesario para atender una solicitud
+        de soporte tuya, resolver un problema técnico o cumplir una obligación legal, y nunca
+        para otro fin.
       </p>
       <p>
         <strong>Incidentes de seguridad.</strong> Si detectamos un incidente de seguridad que

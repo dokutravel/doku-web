@@ -8,7 +8,7 @@ export const en = {
     features: 'Features',
     faq: 'FAQ',
     agencies: 'For agencies',
-    joinWaitlist: 'Join the waitlist',
+    download: 'Download',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
@@ -16,24 +16,16 @@ export const en = {
     title: 'Land with all your bookings right at your fingertips.',
     subtitle:
       'Stop digging through screenshots or emails. Doku organizes your documents into a travel itinerary, ready to use offline.',
-    badge: 'Private beta — join early',
-    ctaLead: 'Be one of the first to try Doku!',
+    badge: 'Available on Android',
+    ctaLead: 'Download Doku and start with your first trip free.',
     chips: {
-      platforms: 'iOS & Android',
       offline: 'Works offline',
       free: 'Your first trip is free',
     },
   },
-  waitlist: {
-    intro: 'Doku is in private beta. Leave your email and we will let you know the moment it launches.',
-    placeholder: 'you@email.com',
-    submit: 'Notify me',
-    submitting: 'Sending…',
-    privacyNote: 'One email when we launch. No spam, ever.',
-    success: 'Done! We will email you as soon as Doku is available.',
-    duplicate: 'That email is already on the list — thanks for the enthusiasm!',
-    invalidEmail: 'That does not look like a valid email.',
-    error: 'Something went wrong. Please try again in a minute.',
+  stores: {
+    playStore: 'Get it on Google Play',
+    appStoreSoon: 'Coming soon to the App Store',
   },
   how: {
     label: 'How it works',
@@ -137,7 +129,7 @@ export const en = {
       },
       {
         q: 'iPhone or Android?',
-        a: 'Both. Doku is built for iOS and Android from day one, in English and Spanish.',
+        a: 'Doku is available on Android. The iPhone version is coming soon. Both are in English and Spanish.',
       },
     ],
   },
@@ -153,7 +145,7 @@ export const en = {
   },
   finalCta: {
     title: 'Travel documents into an itinerary',
-    body: 'Join the waitlist and be first in when Doku launches.',
+    body: 'Download Doku and start with your first trip free.',
   },
   phone: {
     title: 'Trips',
@@ -221,11 +213,8 @@ export const en = {
     submitting: 'Sending…',
     success: 'Thanks! We will be in touch soon.',
     duplicate: 'We already have your contact — we will reach out soon!',
+    invalidEmail: 'That does not look like a valid email.',
     error: 'Something went wrong. Please try again in a minute.',
-  },
-  comingSoon: {
-    title: 'Something good is being built here.',
-    body: 'Doku will organize your travel documents and bookings — share a booking and your trip builds itself. All your booking confirmations, in one place. We are putting on the finishing touches.',
   },
   legal: {
     badgeLegal: 'Legal',
@@ -244,7 +233,7 @@ export const en = {
     hasApp: 'If you already have Doku, this opens in the app. If not, read on.',
     openApp: 'Open in Doku',
     getApp: 'Get Doku to accept it',
-    storesSoon: 'Doku is in private beta. Leave your email and we will send you the link as soon as it is available.',
+    storesBody: 'Install Doku from Google Play. The iPhone version is coming soon.',
     whatIsIt: 'What you get',
     point1: 'Every booking for the trip in one place, filed by day.',
     point2: 'Available offline, for the moments with no connection.',

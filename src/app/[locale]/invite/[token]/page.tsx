@@ -5,7 +5,7 @@ import { Container } from '@/components/container';
 import { InviteCodeCard } from '@/components/invite-code-card';
 import { Logo } from '@/components/logo';
 import { OpenInAppButton } from '@/components/open-in-app-button';
-import { WaitlistForm } from '@/components/waitlist-form';
+import { StoreButtons } from '@/components/store-buttons';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { parseInviteCode } from '@/lib/invite-code';
@@ -65,7 +65,7 @@ export default async function InvitePage({ params }: PageProps<'/[locale]/invite
         <p className="mt-4 text-body-large text-text-secondary">{t.invite.subtitle}</p>
 
         {/* First, and as the primary action: someone who already has Doku is
-            one tap from the trip, and burying that under a waitlist form asks
+            one tap from the trip, and burying that under the store links asks
             them to read past everything that does not apply to them. */}
         <div className="mt-10">
           <OpenInAppButton token={token} label={t.invite.openApp} scheme={scheme} />
@@ -114,22 +114,8 @@ export default async function InvitePage({ params }: PageProps<'/[locale]/invite
 
         <div className="mt-12 rounded-lg border border-card-border bg-surface p-6 shadow-card">
           <p className="text-title-medium text-text">{t.invite.getApp}</p>
-          <p className="mt-2 text-body-medium text-text-secondary">{t.invite.storesSoon}</p>
-          <div className="mt-6">
-            <WaitlistForm
-              locale={locale}
-              labels={{
-                placeholder: t.waitlist.placeholder,
-                submit: t.waitlist.submit,
-                submitting: t.waitlist.submitting,
-                privacyNote: t.waitlist.privacyNote,
-                success: t.waitlist.success,
-                duplicate: t.waitlist.duplicate,
-                invalidEmail: t.waitlist.invalidEmail,
-                error: t.waitlist.error,
-              }}
-            />
-          </div>
+          <p className="mt-2 text-body-medium text-text-secondary">{t.invite.storesBody}</p>
+          <StoreButtons t={t} className="mt-6 sm:justify-center" />
           <p className="mt-4 text-body-small text-text-secondary">{t.invite.keepsWaiting}</p>
         </div>
 

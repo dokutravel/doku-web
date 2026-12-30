@@ -10,7 +10,7 @@ import { Container } from '@/components/container';
 export type NavLink = { href: string; label: string };
 
 /**
- * The header's nav below `md`: the section links and the waitlist CTA fold into
+ * The header's nav below `md`: the section links and the download CTA fold into
  * a panel that drops under the header, so the bar itself only carries the logo,
  * the language switcher and this toggle.
  *
