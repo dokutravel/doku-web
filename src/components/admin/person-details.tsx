@@ -14,12 +14,14 @@ import type { Gift, PersonWithGifts } from '@/lib/admin/types';
 export function PersonDetails({
   person,
   now,
+  editable,
   onClose,
   onGive,
   onRevoke,
 }: {
   person: PersonWithGifts;
   now: number;
+  editable: boolean;
   onClose: () => void;
   onGive: () => void;
   onRevoke: (gift: Gift) => void;
@@ -63,18 +65,20 @@ export function PersonDetails({
         {person.gifts.length > 0 ? (
           <ul className="divide-y divide-border border-t border-border">
             {person.gifts.map((gift) => (
-              <PersonGift key={gift.id} gift={gift} now={now} onRevoke={() => onRevoke(gift)} />
+              <PersonGift key={gift.id} gift={gift} now={now} onRevoke={editable ? () => onRevoke(gift) : undefined} />
             ))}
           </ul>
         ) : (
           <p className="text-body-medium text-text-secondary">{t.noGifts}</p>
         )}
       </section>
-      <div className="mt-auto flex flex-col">
-        <Button icon={<IoGiftOutline aria-hidden className="size-5" />} onClick={onGive}>
-          {t.give}
-        </Button>
-      </div>
+      {editable && (
+        <div className="mt-auto flex flex-col">
+          <Button icon={<IoGiftOutline aria-hidden className="size-5" />} onClick={onGive}>
+            {t.give}
+          </Button>
+        </div>
+      )}
     </aside>
   );
 }

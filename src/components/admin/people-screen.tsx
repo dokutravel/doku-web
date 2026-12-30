@@ -11,7 +11,16 @@ import type { PersonWithGifts } from '@/lib/admin/types';
 
 const t = adminCopy.people;
 
-export function PeopleScreen({ people, now }: { people: PersonWithGifts[]; now: number }) {
+export function PeopleScreen({
+  people,
+  now,
+  editable,
+}: {
+  people: PersonWithGifts[];
+  now: number;
+  /** Whether this admin may give and take back gifts. */
+  editable: boolean;
+}) {
   return (
     <PeopleBrowser
       title={t.title}
@@ -19,6 +28,7 @@ export function PeopleScreen({ people, now }: { people: PersonWithGifts[]; now: 
       searchLabel={t.searchLabel}
       people={people}
       now={now}
+      editable={editable}
       filters={[
         { value: 'all', label: t.filterAll },
         { value: 'free', label: t.filterFree },

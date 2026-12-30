@@ -1,3 +1,7 @@
+/** `superadmin` manages the team, `admin` gives gifts, `viewer` only reads. The
+ * database enforces it; the panel only hides what would be refused. */
+export type AdminRole = 'superadmin' | 'admin' | 'viewer';
+
 export type GiftKind = 'annual' | 'trip_pass';
 
 export type Gift = {
@@ -68,7 +72,22 @@ export type FindResult = { status: 'found'; person: Person } | { status: 'no_acc
 export type AdminSession =
   | { status: 'signed_out' }
   | { status: 'not_admin'; email: string }
-  | { status: 'admin'; email: string };
+  | { status: 'admin'; email: string; role: AdminRole };
+
+export type TeamMember = {
+  userId: string;
+  email: string;
+  name: string | null;
+  role: AdminRole;
+  addedAt: string;
+  /** Null when they were added by hand in the database. */
+  addedBy: string | null;
+  isSelf: boolean;
+};
+
+export type TeamResult =
+  | { status: 'ok' }
+  | { status: 'no_account' | 'already_member' | 'not_found' | 'last_superadmin' | 'error' };
 
 /** Where the panel reads and writes: the database, or sample data in local demo
  * mode. */
@@ -80,4 +99,9 @@ export type AdminStore = {
   findPerson(email: string): Promise<FindResult>;
   grant(input: GrantInput): Promise<GrantResult>;
   revoke(giftId: string): Promise<RevokeResult>;
+  /** Superadmins first. */
+  listTeam(): Promise<TeamMember[]>;
+  addMember(userId: string, role: AdminRole): Promise<TeamResult>;
+  setMemberRole(userId: string, role: AdminRole): Promise<TeamResult>;
+  removeMember(userId: string): Promise<TeamResult>;
 };

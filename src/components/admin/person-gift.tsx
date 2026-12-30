@@ -7,8 +7,8 @@ import { giftLabel } from '@/lib/admin/gift-label';
 import { giftStatus, isLive } from '@/lib/admin/gift-status';
 import type { Gift } from '@/lib/admin/types';
 
-/** One gift in a person's history. */
-export function PersonGift({ gift, now, onRevoke }: { gift: Gift; now: number; onRevoke: () => void }) {
+/** One gift in a person's history. Without `onRevoke` it can only be read. */
+export function PersonGift({ gift, now, onRevoke }: { gift: Gift; now: number; onRevoke?: () => void }) {
   const t = adminCopy.list;
   const status = giftStatus(gift, now);
   const detail = [giftDetail(gift, status), gift.reason].filter(Boolean).join(' · ');
@@ -23,7 +23,7 @@ export function PersonGift({ gift, now, onRevoke }: { gift: Gift; now: number; o
       </div>
       <div className="flex shrink-0 flex-col items-end gap-2">
         <StatusBadge status={status} />
-        {isLive(status) && <RevokeButton gift={gift} onClick={onRevoke} />}
+        {onRevoke && isLive(status) && <RevokeButton gift={gift} onClick={onRevoke} />}
       </div>
     </li>
   );
